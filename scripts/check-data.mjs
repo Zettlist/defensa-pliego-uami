@@ -90,17 +90,23 @@ try {
   if (err.code !== 'ENOENT') errors.push('reglamento.json no es JSON válido: ' + err.message);
 }
 
-// cronograma.json (opcional): { "<eje>": { titulo, pasos[], ... } } con ejes que existan en data.json.
+// cronograma.json (opcional): { "<eje>": [ { punto, titulo, pasos[], tabla[], ... } ] } con ejes y puntos que existan en data.json.
 try {
   const cr = JSON.parse(readFileSync(new URL('../public/cronograma.json', import.meta.url), 'utf8'));
   const ids = new Set((d.ejes || []).map((e) => e.id));
-  for (const [k, c] of Object.entries(cr)) {
+  for (const [k, v] of Object.entries(cr)) {
     if (k === 'nota') continue;
-    const w = `cronograma.json, ${k}`;
-    if (!ids.has(k)) errors.push(`${w}: no existe ese eje en data.json.`);
+    if (!ids.has(k)) errors.push(`cronograma.json, ${k}: no existe ese eje en data.json.`);
+    const pids = ((d.ejes || []).find((e) => e.id === k)?.puntos || []).map((p) => String(p.pid));
+    for (const c of [].concat(v)) {
+    const w = `cronograma.json, ${k}${c?.punto ? ' ' + c.punto : ''}`;
+    if (c?.punto && !pids.some((p) => p === c.punto || p.startsWith(c.punto + '.'))) errors.push(`${w}: no existe el punto "${c.punto}" en ese eje.`);
+    if (c?.tabla != null && !Array.isArray(c.tabla)) errors.push(`${w}: "tabla" debe ser una lista.`);
+    for (const x of c?.tabla || []) if (!x || !x.t || !x.d) errors.push(`${w}: hay una fila de "tabla" sin "t" o sin "d".`);
     for (const f of ['roles', 'pasos', 'estrategia', 'contrarespuesta', 'otros']) if (c[f] != null && !Array.isArray(c[f])) errors.push(`${w}: "${f}" debe ser una lista.`);
     for (const f of ['pasos', 'estrategia', 'otros']) for (const x of c[f] || []) if (!x || !x.t) errors.push(`${w}: hay un elemento de "${f}" sin texto ("t").`);
     for (const p of c.pasos || []) for (const l of p?.listas || []) if (!l.titulo || !Array.isArray(l.items)) errors.push(`${w}: "${p.t}" tiene una lista sin "titulo" o sin "items".`);
+    }
   }
 } catch (err) {
   if (err.code !== 'ENOENT') errors.push('cronograma.json no es JSON válido: ' + err.message);

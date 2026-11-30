@@ -36,18 +36,28 @@ function NoResults({ what }) {
   return <p className="empty">Sin coincidencias en {what} de este eje.</p>;
 }
 
-/* ---------------- Cronograma (cronograma.json, arriba del resumen) ---------------- */
+/* ---------------- Cronograma (cronograma.json, arriba del resumen y dentro del punto) ---------------- */
+
+// Un bloque con "punto": "1.1" aplica al pid 1.1 y a sus subpuntos (1.1.a, 1.1.b...).
+const croAplica = (c, pid) => !!c.punto && (pid === c.punto || String(pid).startsWith(c.punto + '.'));
 
 function CroResp({ who, terms }) {
   return <span className="reg-resp" title="Responsable"><span className="sr-only">Responsable: </span><Hl text={who} terms={terms} /></span>;
 }
 
-function Cronograma({ c, terms }) {
+function Cronograma({ c, e, terms, n = 0, enPunto = false }) {
+  const hid = `cro-h-${n}`;
+  const destino = !enPunto && c.punto && e.puntos.find((p) => croAplica(c, p.pid));
   return (
-    <section className="cro" aria-labelledby="cro-h">
+    <section className="cro" aria-labelledby={hid}>
       <header className="cro-h">
         <div>
-          <h2 id="cro-h" className="sec-title">{c.titulo || 'Cronograma'}</h2>
+          {c.punto && (
+            destino
+              ? <a className="cro-pt" href={`#${e.id}-${slug(destino.pid)}`}>Punto {c.punto}</a>
+              : <p className="cro-pt">Punto {c.punto}</p>
+          )}
+          <h2 id={hid} className="sec-title">{c.titulo || 'Cronograma'}</h2>
           {c.fuente && <p className="sec-sub">{c.fuente}</p>}
         </div>
         {c.roles?.length > 0 && (
@@ -92,6 +102,17 @@ function Cronograma({ c, terms }) {
             </li>
           ))}
         </ol>
+      )}
+
+      {c.tabla?.length > 0 && (
+        <dl className="cro-tabla">
+          {c.tabla.map((x, i) => (
+            <div key={i}>
+              <dt><Hl text={x.t} terms={terms} /></dt>
+              <dd><Hl text={x.d} terms={terms} /></dd>
+            </div>
+          ))}
+        </dl>
       )}
 
       <div className="cro-grid">
@@ -145,7 +166,7 @@ export function Overview({ data, e, ix, terms, headRef }) {
     <div className="view">
       <ViewHead className="hero" e={e} eyebrow={`Mesa de diálogo · ${data.mesa}`} title={e.full || e.title} headRef={headRef} />
 
-      {e.cronograma && <Cronograma c={e.cronograma} terms={terms} />}
+      {e.cronograma?.map((c, i) => <Cronograma key={i} n={i} c={c} e={e} terms={terms} />)}
 
       <section aria-labelledby="ov-h">
         <div className="sec-head">
@@ -239,6 +260,8 @@ export function Point({ data, e, ix, idx, terms, mesa, headRef }) {
           ? <Rich className="minimo-text" html={p.minimo} terms={terms} />
           : <p className="minimo-text muted">Sin mínimo definido para este punto.</p>}
       </section>
+
+      {e.cronograma?.map((c, i) => croAplica(c, p.pid) && <Cronograma key={i} n={i} c={c} e={e} terms={terms} enPunto />)}
 
       {mesa ? (
         <div className="mesa-blocks">

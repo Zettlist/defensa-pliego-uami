@@ -1,61 +1,116 @@
 {
-  "nota": "Cronograma de cada eje, arriba del Resumen para la mesa. Se mantiene aparte de data.json para que no se pierda al publicar un data.json nuevo.",
-  "eje1": {
-    "titulo": "Cronograma",
-    "fuente": "Notas del pizarrón del equipo",
-    "aviso": "No es acuerdo: es compromiso para llegar a un acuerdo.",
-    "roles": [
-      { "rol": "Negociador", "quien": "Ric" },
-      { "rol": "Combativo", "quien": "Richi" }
-    ],
-    "pasos": [
-      { "t": "Demanda sin atender" },
-      { "t": "Tiempo de resolución", "detalle": "Sin fecha: el tiempo en que se tardaría en atender cada demanda." },
-      { "t": "Responsable de revisión de demandas" },
-      {
-        "t": "Firmas vinculantes para garantizar el servicio de biblioteca",
-        "detalle": "El servicio de biblioteca consta de:",
-        "etiqueta": "No negociable: es exigencia",
-        "listas": [
-          {
-            "titulo": "Acervo de biblioteca",
-            "items": [
-              "Colección general",
-              "Colección de reserva",
-              "Colección de consulta",
-              "Colección de consulta especializada",
-              "Colección hemeroteca",
-              "Colecciones especializadas"
-            ]
-          },
-          {
-            "titulo": "Servicios",
-            "items": [
-              "Préstamo en sala",
-              "Préstamo a domicilio",
-              "Préstamo interbibliotecario",
-              "Cubículos de estudio",
-              "Servicio de fotocopiado"
-            ]
-          }
-        ],
-        "firmantes": [
-          "Rectora Dra. Edith Ponce",
-          "Dra. M. C. Fajardo",
-          "Representante del SITUAM"
-        ]
-      }
-    ],
-    "estrategia": [
-      { "t": "Presionar a las autoridades para que acepten", "responsable": "Richi" },
-      { "t": "Concretar con redacción los puntos de negociación", "responsable": "Ric" }
-    ],
-    "contrarespuesta": [
-      "No hay presupuesto hasta febrero."
-    ],
-    "otros": [
-      { "t": "Solicitar nueva constancia", "responsable": "Ric" },
-      { "t": "Incumplimiento de envío correcto de documentos", "detalle": "Propuestas de Ric", "responsable": "Ric" }
-    ]
-  }
+  "nota": "Cronograma y estrategia por punto de cada eje: { \"eje1\": [ { punto, titulo, ... } ] }. Se muestran arriba del Resumen para la mesa y dentro del punto. Se mantiene aparte de data.json para que no se pierda al publicar un data.json nuevo.",
+  "eje1": [
+    {
+      "punto": "1.1",
+      "titulo": "Cronograma",
+      "fuente": "Notas del pizarrón del equipo",
+      "aviso": "No es acuerdo: es compromiso para llegar a un acuerdo.",
+      "roles": [
+        {
+          "rol": "Negociador",
+          "quien": "Ric"
+        },
+        {
+          "rol": "Combativo",
+          "quien": "Richi"
+        }
+      ],
+      "pasos": [
+        {
+          "t": "Demanda sin atender"
+        },
+        {
+          "t": "Tiempo de resolución",
+          "detalle": "Sin fecha: el tiempo en que se tardaría en atender cada demanda."
+        },
+        {
+          "t": "Responsable de revisión de demandas"
+        },
+        {
+          "t": "Firmas vinculantes para garantizar el servicio de biblioteca",
+          "detalle": "El servicio de biblioteca consta de:",
+          "etiqueta": "No negociable: es exigencia",
+          "listas": [
+            {
+              "titulo": "Acervo de biblioteca",
+              "items": [
+                "Colección general",
+                "Colección de reserva",
+                "Colección de consulta",
+                "Colección de consulta especializada",
+                "Colección hemeroteca",
+                "Colecciones especializadas"
+              ]
+            },
+            {
+              "titulo": "Servicios",
+              "items": [
+                "Préstamo en sala",
+                "Préstamo a domicilio",
+                "Préstamo interbibliotecario",
+                "Cubículos de estudio",
+                "Servicio de fotocopiado"
+              ]
+            }
+          ],
+          "firmantes": [
+            "Rectora Dra. Edith Ponce",
+            "Dra. M. C. Fajardo",
+            "Representante del SITUAM"
+          ]
+        }
+      ],
+      "estrategia": [
+        {
+          "t": "Presionar a las autoridades para que acepten",
+          "responsable": "Richi"
+        },
+        {
+          "t": "Concretar con redacción los puntos de negociación",
+          "responsable": "Ric"
+        }
+      ],
+      "contrarespuesta": [
+        "No hay presupuesto hasta febrero."
+      ],
+      "otros": [
+        {
+          "t": "Solicitar nueva constancia",
+          "responsable": "Ric"
+        },
+        {
+          "t": "Incumplimiento de envío correcto de documentos",
+          "detalle": "Propuestas de Ric",
+          "responsable": "Ric"
+        }
+      ]
+    },
+    {
+      "punto": "1.3",
+      "titulo": "Estrategia para abordar el punto sin que se desvíe la discusión",
+      "tabla": [
+        {
+          "t": "Desprivatización entendida como transparencia.",
+          "d": "Aclarar que el término no se usa para exigir la desaparición de CELEX ni para afirmar, sin prueba, que sea una entidad privada. Se refiere a terminar con la opacidad sobre la gestión de sus recursos y garantizar rendición de cuentas ante la comunidad universitaria."
+        },
+        {
+          "t": "Separar naturaleza institucional de flujo financiero.",
+          "d": "Que CELEX esté reconocida dentro de la UAM-I no resuelve cómo se registran sus ingresos ni cómo se asigna y ejerce su presupuesto. La Universidad debe documentar ambas cosas."
+        },
+        {
+          "t": "Seguir el dinero de principio a fin.",
+          "d": "Por cada concepto: tarifa vigente → número de pagos/usuarios → ingreso bruto → ajustes o devoluciones → registro contable → concentración del recurso → autorización del gasto → ejercicio y comprobación."
+        },
+        {
+          "t": "No aceptar respuestas genéricas.",
+          "d": "Una liga al instructivo, una lista de tarifas o la afirmación de que CELEX pertenece a la UAM no sustituyen los estados, reportes, registros contables, autorizaciones e informes solicitados."
+        },
+        {
+          "t": "Convertir el micrositio en obligación verificable.",
+          "d": "Definir responsable, fecha de publicación, periodicidad, contenido mínimo, años históricos que cubrirá y mecanismo para reportar información faltante o desactualizada."
+        }
+      ]
+    }
+  ]
 }

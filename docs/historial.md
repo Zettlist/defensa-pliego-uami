@@ -42,6 +42,11 @@ Qué se hizo y qué se decidió en cada etapa (noviembre de 2026). El detalle de
 - Roles de mesa (Combativo, Facilitador, Negociador, Integrador) en desplegables con ejemplo.
 - Responsables como etiquetas: Ric, Pyro, Faby, Diego (Biología), Alondra.
 
+## 29-nov · Cronograma y estrategia por punto (Eje 1)
+- `cronograma.json` pasa a bloques por punto. El cronograma del pizarrón queda como Punto 1.1
+  (se ve también en 1.1.a–f) y se agrega la estrategia del 1.3 (CELEX y COSIB) en una tabla.
+- Los bloques se muestran arriba del Resumen para la mesa, con liga al punto, y dentro del punto.
+
 ## Pendiente o por revisar
 - `fecha` de `data.json` sigue en 24-11-2026; se cambia en el chat que genera el archivo.
 - Revisar la clasificación de los 69 reportes nuevos del 3.4.

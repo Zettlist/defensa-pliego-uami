@@ -23,7 +23,8 @@ const estado = fetch('./estado.json', { cache: 'no-cache' })
 const reglamento = fetch('./reglamento.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : null))
   .catch(() => null);
-// cronograma.json (opcional): cronograma de cada eje ({ "eje1": {...} }), arriba del resumen; también aparte.
+// cronograma.json (opcional): bloques por punto de cada eje ({ "eje1": [{ punto, ... }] }), arriba del resumen
+// y dentro del punto; también aparte. Acepta un solo objeto por compatibilidad.
 const cronograma = fetch('./cronograma.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : null))
   .catch(() => null);
@@ -33,7 +34,7 @@ fetch('./data.json', { cache: 'no-cache' })
   .then((data) => Promise.all([estado, reglamento, cronograma]).then(([st, reg, cro]) => {
     for (const e of data?.ejes || []) {
       e.cumplidos = new Set(st?.cumplidos?.[e.id] || []);
-      if (cro?.[e.id]) e.cronograma = cro[e.id];
+      if (cro?.[e.id]) e.cronograma = [].concat(cro[e.id]).filter(Boolean);
     }
     if (data && Array.isArray(reg?.partes)) data.reglamento = reg;
     return data;
