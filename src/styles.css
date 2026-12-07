@@ -912,6 +912,15 @@ a.cro-pt:hover { background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: var(--min); background: var(--min-soft); border: 1px solid var(--min-line);
 }
 .ruta-orden a:hover { background: color-mix(in srgb, var(--min) 18%, var(--min-soft)); }
+.ruta-modo { display: inline-flex; margin-top: 14px; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+.ruta-modo button { padding: 5px 14px; border: 0; border-radius: 6px; background: transparent; font: 600 .85rem/1.4 var(--sans); color: var(--ink-2); cursor: pointer; }
+.ruta-modo button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.ruta-img { margin: 12px 0 0; }
+/* El diagrama se muestra a tamaño legible dentro de un recuadro que se desplaza (arrastrar o con la rueda). */
+.ruta-img-box { overflow: auto; max-height: 75vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.ruta-img img { display: block; width: max(100%, 1600px); max-width: none; height: auto; }
+.ruta-img figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 8px; font-size: .82rem; color: var(--ink-3); }
+.ruta-img figcaption a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent); }
 .ruta-ley { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .8rem; color: var(--ink-2); }
 .ruta-ley li { display: flex; align-items: center; gap: 6px; }
 .ruta-ley li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--tone); }

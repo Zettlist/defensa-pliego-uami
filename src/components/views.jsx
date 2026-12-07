@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Rich, { Hl } from './Rich.jsx';
 import Collapsible from './Collapsible.jsx';
 import Checklist from './Checklist.jsx';
 import Reportes from './Reportes.jsx';
 import useFolds from './useFolds.js';
-import { IconCheck, IconCollapse, IconExpand, IconLeft, IconRight } from './icons.jsx';
+import { IconCheck, IconCollapse, IconExpand, IconExternal, IconLeft, IconRight } from './icons.jsx';
 import { ejeLabel, hasAll, hasAny, norm, paras, parseVerificacion, reglamentoItems, reglamentoText, slug, verdictOf } from '../lib.js';
 
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -205,6 +205,9 @@ function Ruta({ r, e, n, terms }) {
     el.focus({ preventScroll: true });
   };
   const ctx = { terms, preguntas: r.preguntas || [], ir };
+  // Con imagen: "Diagrama" (como lo dibujó el equipo) o "Texto" (se lee mejor en celular y la búsqueda lo resalta).
+  const [modo, setModo] = useState(() => (r.imagen && !terms.length && window.matchMedia('(min-width: 761px)').matches ? 'diagrama' : 'texto'));
+  const verDiagrama = r.imagen && modo === 'diagrama';
   const link = (pid) => {
     const p = e.puntos.find((q) => q.pid === pid);
     return p ? <a key={pid} href={`#${e.id}-${slug(p.pid)}`}>{pid}</a> : <span key={pid}>{pid}</span>;
@@ -217,10 +220,29 @@ function Ruta({ r, e, n, terms }) {
           <ol>{r.orden.map((g, i) => <li key={i}>{[].concat(g).map(link)}</li>)}</ol>
         </div>
       )}
-      <ul className="ruta-ley" aria-label="Tipos de recuadro">
-        {Object.entries(RUTA_TIPOS).map(([k, v]) => <li key={k} className={`ruta-${k}`}>{v}</li>)}
-      </ul>
-      {ctx.preguntas.map((q, i) => (
+      {r.imagen && (
+        <div className="ruta-modo" role="group" aria-label="Forma de ver la ruta">
+          <button type="button" aria-pressed={modo === 'diagrama'} onClick={() => setModo('diagrama')}>Diagrama</button>
+          <button type="button" aria-pressed={modo === 'texto'} onClick={() => setModo('texto')}>Texto</button>
+        </div>
+      )}
+      {verDiagrama && (
+        <figure className="ruta-img">
+          <div className="ruta-img-box" tabIndex={0} aria-label="Diagrama; se puede desplazar">
+            <img src={r.imagen.src} alt={r.imagen.alt || 'Diagrama de flujo'} loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <a href={r.imagen.src} target="_blank" rel="noopener">Abrir en tamaño completo<IconExternal width={13} height={13} /></a>
+            <span>Desplaza el recuadro para recorrerlo. En celular, ábrelo y acerca con dos dedos.</span>
+          </figcaption>
+        </figure>
+      )}
+      {!verDiagrama && (
+        <ul className="ruta-ley" aria-label="Tipos de recuadro">
+          {Object.entries(RUTA_TIPOS).map(([k, v]) => <li key={k} className={`ruta-${k}`}>{v}</li>)}
+        </ul>
+      )}
+      {!verDiagrama && ctx.preguntas.map((q, i) => (
         <section key={q.id} className="ruta-q" id={qid(q.id)} tabIndex={-1} aria-label={`Cuestionamiento ${i + 1}`}>
           <div className="ruta-n ruta-pregunta">
             <span className="ruta-tipo">Cuestionamiento {i + 1}</span>

@@ -118,6 +118,10 @@
       "titulo": "Ruta de la discusión: daño estructural",
       "fuente": "Diagrama del equipo",
       "ruta": {
+        "imagen": {
+          "src": "diagramas/eje3-dano-estructural.webp",
+          "alt": "Diagrama de flujo del equipo: ruta de la discusión sobre el daño estructural de los edificios T, R, C y S. La versión en texto tiene el mismo contenido."
+        },
         "orden": [
           [
             "3.1"
