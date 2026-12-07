@@ -112,5 +112,205 @@
         }
       ]
     }
+  ],
+  "eje3": [
+    {
+      "titulo": "Ruta de la discusión: daño estructural",
+      "fuente": "Diagrama del equipo",
+      "ruta": {
+        "orden": [
+          [
+            "3.1"
+          ],
+          [
+            "3.5"
+          ],
+          [
+            "3.4"
+          ],
+          [
+            "3.3"
+          ],
+          [
+            "3.2",
+            "3.6",
+            "3.7",
+            "3.8"
+          ]
+        ],
+        "preguntas": [
+          {
+            "id": "q1",
+            "t": "¿Los edificios T, R, C y S tienen daño estructural?",
+            "sig": [
+              {
+                "tipo": "respuesta",
+                "t": "Sí",
+                "sig": [
+                  {
+                    "tipo": "accion",
+                    "t": "Migración de edificios y plan de reforzamiento",
+                    "sig": [
+                      {
+                        "tipo": "cierre",
+                        "t": "Desfogar las mesas de diálogo conforme a los puntos"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "respuesta",
+                "t": "No",
+                "sig": [
+                  {
+                    "tipo": "accion",
+                    "t": "Exhibir las auditorías que marcan lo contrario",
+                    "sig": [
+                      {
+                        "tipo": "respuesta",
+                        "t": "Las auditorías fueron atendidas.",
+                        "sig": [
+                          {
+                            "tipo": "argumento",
+                            "t": "Si las auditorías fueron atendidas, ¿por qué los edificios T y R no han sido intervenidos estructuralmente? Tienen daños estructurales.",
+                            "ir": "q2"
+                          }
+                        ]
+                      },
+                      {
+                        "tipo": "respuesta",
+                        "t": "Silencio u omisión",
+                        "ir": "q2"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "respuesta",
+                "t": "Existe una constancia general de la unidad",
+                "sig": [
+                  {
+                    "tipo": "accion",
+                    "t": "Demeritar la constancia",
+                    "sig": [
+                      {
+                        "tipo": "argumento",
+                        "t": "Aunque la vigencia ordinaria es de 5 años, la constancia pierde vigencia antes si ocurren modificaciones en elementos estructurales, después de un sismo o cuando la autoridad (SEDUVI o la Alcaldía) así lo determine.",
+                        "sig": [
+                          {
+                            "tipo": "info",
+                            "t": "Mostrar por qué se invalidaría la constancia",
+                            "sig": [
+                              {
+                                "tipo": "retoma",
+                                "t": "Se retoma la conversación",
+                                "ir": "q1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tipo": "argumento",
+                        "t": "La constancia vence el 15 de diciembre del presente año.",
+                        "sig": [
+                          {
+                            "tipo": "respuesta",
+                            "t": "No emitimos una nueva constancia por el paro.",
+                            "sig": [
+                              {
+                                "tipo": "accion",
+                                "t": "Invalidar el argumento",
+                                "sig": [
+                                  {
+                                    "tipo": "argumento",
+                                    "t": "El paro inició el 20 de octubre y la constancia actual es general de la unidad (92,230.24 m²). En ese caso dejaron la renovación para solo 2 meses, en el mejor de los casos.",
+                                    "sig": [
+                                      {
+                                        "tipo": "retoma",
+                                        "t": "Se retoma la conversación",
+                                        "ir": "q1"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "t": "¿Existen los dictámenes?",
+            "sig": [
+              {
+                "tipo": "respuesta",
+                "t": "No",
+                "sig": [
+                  {
+                    "tipo": "accion",
+                    "t": "Exigir dictámenes estructurales nuevos de los edificios T, R, etc.",
+                    "sig": [
+                      {
+                        "tipo": "cierre",
+                        "t": "Desfogar las mesas de diálogo conforme a los puntos"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "respuesta",
+                "t": "Sí",
+                "sig": [
+                  {
+                    "tipo": "respuesta",
+                    "t": "Les daremos los dictámenes para que se sientan seguros.",
+                    "sig": [
+                      {
+                        "tipo": "accion",
+                        "t": "Cuestionar los dictámenes actuales",
+                        "sig": [
+                          {
+                            "tipo": "argumento",
+                            "t": "El R y el T no han sido intervenidos desde la última auditoría al edificio de CyT.",
+                            "sig": [
+                              {
+                                "tipo": "accion",
+                                "t": "Señalar si sus dictámenes no coinciden con lo que dice la ASF de los edificios T y R.",
+                                "sig": [
+                                  {
+                                    "tipo": "argumento",
+                                    "t": "¿Podemos confiar en su dictamen del edificio L?",
+                                    "sig": [
+                                      {
+                                        "tipo": "cierre",
+                                        "t": "Desfogar las mesas de diálogo conforme a los puntos"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
   ]
 }

@@ -5,3 +5,6 @@ dist/
 
 # Respaldos locales de data.json (no se publican)
 public/data.backup-*.json
+
+# Documentos de trabajo en la raíz (no se publican; el repositorio es público)
+/*.pdf

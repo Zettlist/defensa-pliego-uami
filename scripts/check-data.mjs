@@ -103,6 +103,18 @@ try {
     if (c?.punto && !pids.some((p) => p === c.punto || p.startsWith(c.punto + '.'))) errors.push(`${w}: no existe el punto "${c.punto}" en ese eje.`);
     if (c?.tabla != null && !Array.isArray(c.tabla)) errors.push(`${w}: "tabla" debe ser una lista.`);
     for (const x of c?.tabla || []) if (!x || !x.t || !x.d) errors.push(`${w}: hay una fila de "tabla" sin "t" o sin "d".`);
+    if (c?.ruta) {
+      const tipos = ['respuesta', 'accion', 'argumento', 'info', 'retoma', 'cierre'];
+      const qs = c.ruta.preguntas || [];
+      const qids = new Set(qs.map((q) => q.id));
+      const walk = (x) => {
+        if (!x || !x.t || !tipos.includes(x.tipo)) errors.push(`${w}: ruta con un recuadro sin "t" o con "tipo" no válido (${x?.tipo}).`);
+        if (x?.ir && !qids.has(x.ir)) errors.push(`${w}: ruta apunta a "${x.ir}", que no existe.`);
+        (x?.sig || []).forEach(walk);
+      };
+      for (const q of qs) { if (!q.id || !q.t) errors.push(`${w}: ruta con un cuestionamiento sin "id" o sin "t".`); (q.sig || []).forEach(walk); }
+      for (const g of c.ruta.orden || []) for (const p of [].concat(g)) if (!pids.includes(String(p))) errors.push(`${w}: el orden menciona el punto "${p}", que no existe.`);
+    }
     for (const f of ['roles', 'pasos', 'estrategia', 'contrarespuesta', 'otros']) if (c[f] != null && !Array.isArray(c[f])) errors.push(`${w}: "${f}" debe ser una lista.`);
     for (const f of ['pasos', 'estrategia', 'otros']) for (const x of c[f] || []) if (!x || !x.t) errors.push(`${w}: hay un elemento de "${f}" sin texto ("t").`);
     for (const p of c.pasos || []) for (const l of p?.listas || []) if (!l.titulo || !Array.isArray(l.items)) errors.push(`${w}: "${p.t}" tiene una lista sin "titulo" o sin "items".`);

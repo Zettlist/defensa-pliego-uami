@@ -47,6 +47,11 @@ Qué se hizo y qué se decidió en cada etapa (noviembre de 2026). El detalle de
   (se ve también en 1.1.a–f) y se agrega la estrategia del 1.3 (CELEX y COSIB) en una tabla.
 - Los bloques se muestran arriba del Resumen para la mesa, con liga al punto, y dentro del punto.
 
+## 06-dic · Ruta de la discusión (Eje 3)
+- En la portada del Eje 3: diagrama del equipo sobre daño estructural (edificios T, R, C y S), con
+  dos cuestionamientos, ramas por respuesta de las autoridades y el orden de los puntos
+  (3.1 → 3.5 → 3.4 → 3.3 → 3.2, 3.6, 3.7, 3.8). Se pasó a texto con ortografía corregida.
+
 ## Pendiente o por revisar
 - `fecha` de `data.json` sigue en 24-11-2026; se cambia en el chat que genera el archivo.
 - Revisar la clasificación de los 69 reportes nuevos del 3.4.

@@ -115,6 +115,8 @@ function Cronograma({ c, e, terms, n = 0, enPunto = false }) {
         </dl>
       )}
 
+      {c.ruta && <Ruta r={c.ruta} e={e} n={n} terms={terms} />}
+
       <div className="cro-grid">
         {c.estrategia?.length > 0 && (
           <div className="cro-box reg-blue">
@@ -152,6 +154,82 @@ function Cronograma({ c, e, terms, n = 0, enPunto = false }) {
         )}
       </div>
     </section>
+  );
+}
+
+/* ---------------- Ruta de la discusión (diagrama de decisión dentro de un bloque del cronograma) ---------------- */
+
+const RUTA_TIPOS = {
+  pregunta: 'Cuestionamiento',
+  respuesta: 'Respuesta de autoridades',
+  accion: 'Acción a tomar',
+  argumento: 'Argumento',
+  info: 'Presentación de información',
+};
+
+function RutaSig({ sig, ctx }) {
+  if (!sig?.length) return null;
+  if (sig.length === 1) return <div className="ruta-sig"><RutaNodo x={sig[0]} ctx={ctx} /></div>;
+  return (
+    <div className="ruta-ramas">
+      {sig.map((x, i) => <div key={i} className="ruta-rama"><RutaNodo x={x} ctx={ctx} /></div>)}
+    </div>
+  );
+}
+
+function RutaNodo({ x, ctx }) {
+  const dest = x.ir && ctx.preguntas.find((q) => q.id === x.ir);
+  return (
+    <>
+      <div className={`ruta-n ruta-${x.tipo}`}>
+        {RUTA_TIPOS[x.tipo] && <span className="ruta-tipo">{RUTA_TIPOS[x.tipo]}</span>}
+        <Hl text={x.t} terms={ctx.terms} />
+      </div>
+      {dest && (
+        <button type="button" className="ruta-ir" onClick={() => ctx.ir(dest.id)}>
+          <IconRight width={14} height={14} aria-hidden="true" />
+          <span>Pasa a: <b>{dest.t}</b></span>
+        </button>
+      )}
+      <RutaSig sig={x.sig} ctx={ctx} />
+    </>
+  );
+}
+
+function Ruta({ r, e, n, terms }) {
+  const qid = (id) => `ruta-${n}-${id}`;
+  const ir = (id) => {
+    const el = document.getElementById(qid(id));
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
+  };
+  const ctx = { terms, preguntas: r.preguntas || [], ir };
+  const link = (pid) => {
+    const p = e.puntos.find((q) => q.pid === pid);
+    return p ? <a key={pid} href={`#${e.id}-${slug(p.pid)}`}>{pid}</a> : <span key={pid}>{pid}</span>;
+  };
+  return (
+    <div className="ruta">
+      {r.orden?.length > 0 && (
+        <div className="ruta-orden">
+          <h3>Orden de los puntos</h3>
+          <ol>{r.orden.map((g, i) => <li key={i}>{[].concat(g).map(link)}</li>)}</ol>
+        </div>
+      )}
+      <ul className="ruta-ley" aria-label="Tipos de recuadro">
+        {Object.entries(RUTA_TIPOS).map(([k, v]) => <li key={k} className={`ruta-${k}`}>{v}</li>)}
+      </ul>
+      {ctx.preguntas.map((q, i) => (
+        <section key={q.id} className="ruta-q" id={qid(q.id)} tabIndex={-1} aria-label={`Cuestionamiento ${i + 1}`}>
+          <div className="ruta-n ruta-pregunta">
+            <span className="ruta-tipo">Cuestionamiento {i + 1}</span>
+            <Hl text={q.t} terms={terms} />
+          </div>
+          <RutaSig sig={q.sig} ctx={ctx} />
+        </section>
+      ))}
+    </div>
   );
 }
 
