@@ -915,12 +915,6 @@ a.cro-pt:hover { background: color-mix(in srgb, var(--accent) 22%, transparent);
 .ruta-modo { display: inline-flex; margin-top: 14px; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
 .ruta-modo button { padding: 5px 14px; border: 0; border-radius: 6px; background: transparent; font: 600 .85rem/1.4 var(--sans); color: var(--ink-2); cursor: pointer; }
 .ruta-modo button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-.ruta-img { margin: 12px 0 0; }
-/* El diagrama se muestra a tamaño legible dentro de un recuadro que se desplaza (arrastrar o con la rueda). */
-.ruta-img-box { overflow: auto; max-height: 75vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.ruta-img img { display: block; width: max(100%, 1600px); max-width: none; height: auto; }
-.ruta-img figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 8px; font-size: .82rem; color: var(--ink-3); }
-.ruta-img figcaption a { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--accent); }
 .ruta-ley { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .8rem; color: var(--ink-2); }
 .ruta-ley li { display: flex; align-items: center; gap: 6px; }
 .ruta-ley li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--tone); }
@@ -957,4 +951,43 @@ a.cro-pt:hover { background: color-mix(in srgb, var(--accent) 22%, transparent);
   .ruta-q { padding: 10px; }
   .ruta-rama { padding: 8px; }
 }
+/* Diagrama de flujo de la ruta (Flujo.jsx): recuadros posicionados + flechas en SVG */
+.flujo-wrap { margin-top: 12px; }
+.flujo-box { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); overscroll-behavior-x: contain; }
+.flujo { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.flujo svg { position: absolute; inset: 0; overflow: visible; }
+.flujo-e { fill: none; stroke: var(--line-2); stroke-width: 1.7; stroke-linejoin: round; transition: stroke .2s, stroke-width .2s; }
+.flujo-e.is-salto { stroke: var(--ink-3); stroke-dasharray: 5 5; }
+.flujo-e.is-path { stroke: var(--accent); stroke-width: 2.4; }
+.flujo-ah { fill: var(--line-2); }
+.flujo-ah.is-path { fill: var(--accent); }
+.flujo-flow { fill: none; stroke: var(--accent-ink); stroke-width: 1.6; stroke-dasharray: 2 10; stroke-linecap: round; opacity: .9; animation: flujoFlow .8s linear infinite; pointer-events: none; }
+.flujo-n.ruta-n {
+  position: absolute; box-sizing: border-box; padding: 7px 10px; font-size: .8rem; line-height: 1.38;
+  background: color-mix(in srgb, var(--tone-soft) 80%, var(--surface)); box-shadow: var(--shadow);
+  cursor: pointer; user-select: none; transition: filter .25s, box-shadow .25s, transform .25s;
+}
+.flujo-n.ruta-pregunta { border-left-width: 1px; border-radius: 999px; padding: 10px 18px; text-align: center; font-size: .86rem; border-color: var(--tone); }
+.flujo-n.ruta-retoma, .flujo-n.ruta-cierre { text-align: center; border-left-width: 1px; border-color: var(--tone); }
+.flujo-n .ruta-tipo { margin-bottom: 1px; }
+.flujo-n:hover, .flujo-n.is-cur { box-shadow: 0 0 0 2px var(--tone), var(--shadow); }
+.flujo-n:focus { outline: none; }
+.flujo-n:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.flujo.has-foco .flujo-n.is-dim { filter: opacity(.32) saturate(.5); }
+.flujo.has-foco .flujo-e:not(.is-path) { stroke-opacity: .35; }
+.flujo-nota { margin: 6px 0 0; font-size: .8rem; color: var(--ink-3); }
+@keyframes flujoIn { from { opacity: 0; transform: translateY(10px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes flujoDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes flujoFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flujoFlow { to { stroke-dashoffset: -12; } }
+@keyframes flujoSalto { to { stroke-dashoffset: -10; } }
+.flujo:not(.is-on) .flujo-n, .flujo:not(.is-on) .flujo-e { opacity: 0; }
+.flujo.is-on .flujo-n { animation: flujoIn .5s var(--ease, ease) both; animation-delay: var(--d); }
+.flujo.is-on .flujo-e.is-arbol { stroke-dasharray: 1; animation: flujoDraw .45s ease-out both; animation-delay: var(--d); }
+.flujo.is-on .flujo-e.is-salto { animation: flujoFade .5s ease-out var(--d) both, flujoSalto 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .flujo .flujo-n, .flujo .flujo-e, .flujo-flow { animation: none !important; opacity: 1 !important; }
+  .flujo-flow { display: none; }
+}
+@media print { .flujo-n, .flujo-e { animation: none !important; opacity: 1 !important; } .flujo-box { overflow: visible; } }
 @media print { .cro { box-shadow: none; break-inside: avoid; } }

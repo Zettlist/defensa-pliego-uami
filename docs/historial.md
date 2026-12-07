@@ -52,8 +52,9 @@ Qué se hizo y qué se decidió en cada etapa (noviembre de 2026). El detalle de
   dos cuestionamientos, ramas por respuesta de las autoridades y el orden de los puntos
   (3.1 → 3.5 → 3.4 → 3.3 → 3.2, 3.6, 3.7, 3.8). Se pasó a texto con ortografía corregida.
 
-- Se agregó el diagrama original (`public/diagramas/eje3-dano-estructural.webp`) con selector
-  Diagrama / Texto: en laptop abre en Diagrama (recuadro desplazable), en celular en Texto.
+- La vista Diagrama ya no usa la imagen: el flujo se dibuja con código (`Flujo.jsx`) a partir del
+  JSON, con flechas, saltos punteados entre cuestionamientos, animación de entrada y camino resaltado
+  al pasar el cursor o tocar un recuadro. En laptop abre en Diagrama; en celular, en Texto.
 
 ## Pendiente o por revisar
 - `fecha` de `data.json` sigue en 24-11-2026; se cambia en el chat que genera el archivo.

@@ -70,7 +70,7 @@ npm run preview   # sirve dist/ en http://localhost:4173
 | `public/data.json` | Todo el contenido de los ejes: puntos, citas, debilidades, verificación, glosario, advertencias, checklists y reportes | Lo genera el chat de claude.ai; aquí solo se publica (o se fusiona por script cuando el usuario lo pide) |
 | `public/estado.json` | Puntos ya cumplidos: `{"cumplidos": {"eje1": ["1.1.a", ...]}}` | Se edita aquí ("marca el 1.2 como cumplido") |
 | `public/reglamento.json` | Reglamento de las mesas: `partes[]` con `color` (azul, verde, ambar, gris), `etiqueta` opcional, `tareas[]` con `t`, `detalle`, `responsable` y `roles[]` (`nombre`, `descripcion`, `ejemplo`) | Se edita aquí |
-| `public/cronograma.json` | Bloques por punto de cada eje (cronograma, estrategia), arriba del Resumen para la mesa y dentro del punto: `{"eje1": [{punto, titulo, fuente, aviso, roles[], pasos[] (t, detalle, etiqueta, listas[], firmantes[]), tabla[] (t, d), ruta, estrategia[], contrarespuesta[], otros[]}]}`. `punto: "1.1"` aplica también a 1.1.a–f; sin `punto`, el bloque solo sale en la portada del eje. `ruta` (diagrama de decisión): `{imagen?: {src, alt}, orden[], preguntas[{id, t, sig[]}]}`; con `imagen` (archivo en `public/diagramas/`) se puede ver como Diagrama o como Texto, cada recuadro `{tipo (respuesta, accion, argumento, info, retoma, cierre), t, sig[], ir?}` | Se edita aquí |
+| `public/cronograma.json` | Bloques por punto de cada eje (cronograma, estrategia), arriba del Resumen para la mesa y dentro del punto: `{"eje1": [{punto, titulo, fuente, aviso, roles[], pasos[] (t, detalle, etiqueta, listas[], firmantes[]), tabla[] (t, d), ruta, estrategia[], contrarespuesta[], otros[]}]}`. `punto: "1.1"` aplica también a 1.1.a–f; sin `punto`, el bloque solo sale en la portada del eje. `ruta` (diagrama de decisión): `{orden[], preguntas[{id, t, sig[]}]}`; se ve como Diagrama (flujo con flechas y animaciones, `Flujo.jsx`, se arma solo del JSON) o como Texto, cada recuadro `{tipo (respuesta, accion, argumento, info, retoma, cierre), t, sig[], ir?}` | Se edita aquí |
 
 `estado.json`, `reglamento.json` y `cronograma.json` van **aparte** a propósito: así un `data.json` nuevo del chat no los
 borra. `main.jsx` los carga y los junta (`e.cumplidos`, `data.reglamento`, `e.cronograma`).
@@ -126,6 +126,7 @@ las advertencias. No subir el CSV crudo al repositorio.
 - `src/components/views.jsx`: Resumen, Punto, Debilidades, Verificación, Glosario, Advertencias, Reglamento.
 - `src/components/Checklist.jsx`: checklist por punto (estado editable en localStorage `checklist:<pid>`, exportable).
 - `src/components/Reportes.jsx`: reportes del 3.4 (Hallazgos · Tabla dinámica · Por división).
+- `src/components/Flujo.jsx`: diagrama de flujo de `ruta` (columnas por rama, flechas SVG, saltos punteados, camino resaltado al tocar).
 - `src/components/CitePanel.jsx`, `Collapsible.jsx`, `Nav.jsx`, `Rich.jsx`, `useFolds.js`, `fx.jsx`, `icons.jsx`.
 - `src/styles.css` (tokens en `:root`, modo oscuro por `prefers-color-scheme`), `src/motion.css` (animaciones).
 - `scripts/check-data.mjs`: errores detienen el build; avisos solo se muestran.
